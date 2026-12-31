@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rohit, shoots and edits video</title>
+<meta name="description" content="Portfolio of Rohit, who shoots and edits video with Premiere Pro, After Effects and DaVinci Resolve.">
+<meta name="theme-color" content="#dadada">
+<link rel="icon" href="images/mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-roll.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<button class="menu-btn" type="button" aria-haspopup="dialog" aria-label="Open menu">
+  <svg viewBox="-64 -64 128 128" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="13"><path d="M-54 -3A48 48 0 0 1 42 -3"/><path d="M-42 3A48 48 0 0 0 54 3"/><path d="M-15 -23L25 0L-15 23Z" fill="currentColor" stroke="none"/></g></svg>
+</button>
+
+<dialog class="menu" aria-label="Menu">
+  <button class="menu-close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4L20 20M20 4L4 20" stroke="currentColor" stroke-width="2.6"/></svg></button>
+  <nav aria-label="Main">
+    <a href="#reel">Reel</a>
+    <a href="#shoot">Shoots</a>
+    <a href="#work">Edits</a>
+    <a href="#shorts">Shorts</a>
+    <a href="#personal">Personal</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</dialog>
+
+<main id="main">
+
+  <section class="hero" id="top" aria-label="Introduction">
+    <h1 class="sr">Welcome to my portfolio. Rohit shoots and edits video.</h1>
+    <div class="slab" aria-hidden="true"></div>
+    <div class="marks" aria-hidden="true"></div>
+    <p class="welcome" aria-hidden="true">Welcome<br>to my</p>
+    <div class="word" aria-hidden="true"><canvas id="hero-roll"></canvas><span class="word-fallback">PORTFOLIO</span></div>
+    <p class="cap cap-l" aria-hidden="true">Rohit</p>
+    <p class="cap cap-r" aria-hidden="true">Shoots + edits</p>
+
+    <div class="wheel" role="group" aria-roledescription="carousel" aria-label="Portfolio wheel. Use the left and right arrow keys to turn it.">
+      <div class="wheel-turn">
+        <svg class="hub" viewBox="-200 -200 400 400" aria-hidden="true">
+          <circle r="190" fill="none" stroke="#8b8b8b" stroke-width="1.2" stroke-dasharray="7 7"/>
+          <path id="ring" d="M0 -138A138 138 0 1 1 -.01 -138" fill="none"/>
+          <text class="ring-text"><textPath href="#ring" textLength="860">ROHIT · SHOOTS + EDITS · ROHIT · SHOOTS + EDITS ·&#160;</textPath></text>
+        </svg>
+      </div>
+    </div>
+    <div class="wheel-ui">
+      <button type="button" data-turn="1" aria-label="Previous card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3V21L5 12Z" fill="currentColor"/></svg></button>
+      <button type="button" class="pause" aria-pressed="false" aria-label="Pause motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M6 4H10V20H6ZM14 4H18V20H14Z" fill="currentColor"/><path class="i-play" d="M7 3V21L19 12Z" fill="currentColor"/></svg></button>
+      <button type="button" data-turn="-1" aria-label="Next card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3V21L19 12Z" fill="currentColor"/></svg></button>
+    </div>
+  </section>
+
+  <section class="reel" id="reel" aria-labelledby="reel-h">
+    <div class="reel-pin">
+      <div class="reel-slab" aria-hidden="true"></div>
+      <h2 id="reel-h" class="sr">Showreel</h2>
+      <div class="reel-stage">
+        <span class="reel-a" aria-hidden="true">Show</span>
+        <div class="slot slot-wide" id="reel-slot"></div>
+        <span class="reel-b" aria-hidden="true">Reel</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="shoot" id="shoot" aria-labelledby="shoot-h">
+    <div class="vf">
+      <img class="vf-base" src="images/shoot-blur.jpg" width="1000" height="1000" alt="" loading="lazy">
+      <div class="vf-text"><h2 id="shoot-h">I shoot <br class="br-s">it too</h2><p>Move the frame, pick a shape and press the shutter.</p></div>
+      <img class="vf-sharp" src="images/shoot.jpg" width="2000" height="2000" loading="lazy" alt="Rohit in sunglasses and a purple sweatshirt, arms crossed, in front of a mountain valley under low cloud">
+      <div class="vf-frame" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+      <ul class="stills" aria-label="Stills you have taken"></ul>
+      <div class="vf-ui">
+        <div class="seg" role="group" aria-label="Frame shape">
+          <button type="button" data-shape="wide" aria-pressed="true">Wide</button><button type="button" data-shape="tall" aria-pressed="false">Tall</button><button type="button" data-shape="square" aria-pressed="false">Square</button>
+        </div>
+        <button type="button" class="shutter" aria-label="Take a still. Arrow keys move the frame."><i></i></button>
+        <button type="button" class="vf-clear" hidden>Clear stills</button>
+      </div>
+      <p class="sr" id="vf-status" aria-live="polite"></p>
+    </div>
+    <div class="slices-wrap">
+      <h3>Shot by Rohit</h3>
+      <ul class="slices" id="slices"></ul>
+    </div>
+  </section>
+
+  <section class="work" id="work" aria-labelledby="work-h">
+    <h2 id="work-h"><span>Selected</span> <span class="out">edits</span></h2>
+    <ul class="work-grid" id="work-grid"></ul>
+  </section>
+
+  <section class="shorts" id="shorts" aria-labelledby="shorts-h">
+    <div class="arc" role="group" aria-label="Vertical videos"><div class="arc-turn" id="arc"></div></div>
+    <div class="shorts-foot">
+      <h2 id="shorts-h">Shorts</h2>
+      <div class="arc-ui">
+        <button type="button" data-arc="-1" aria-label="Previous short"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3V21L5 12Z" fill="currentColor"/></svg></button>
+        <button type="button" data-arc="1" aria-label="Next short"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3V21L19 12Z" fill="currentColor"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="process" id="process" aria-labelledby="process-h">
+    <h2 id="process-h">Start to finish</h2>
+    <div class="monitor" data-stage="0" aria-hidden="true">
+      <div class="m-cut"><i></i><i></i><i></i><i></i></div>
+      <svg class="m-plan" viewBox="0 0 160 90"><g fill="none" stroke="#111" stroke-width=".8"><path d="M0 74C40 66 110 70 160 64M118 90V0M130 90V0M118 34C80 26 60 12 30 14"/><circle cx="74" cy="30" r="9"/><path d="M66 38C56 50 60 70 72 74H100C104 58 96 40 82 38M60 56L46 50L38 60L52 66Z"/></g><path d="M8 10H40M24 4L40 10L24 16" fill="none" stroke="#d94a38" stroke-width="1.6"/></svg>
+      <span class="m-title">Title</span>
+      <div class="m-out"><i></i><i></i><i></i></div>
+      <div class="m-find"></div>
+    </div>
+    <div class="stage-text">
+      <div class="stage-words" aria-hidden="true"></div>
+      <p id="stage-note" aria-live="polite"></p>
+    </div>
+    <div class="tl">
+      <div class="tl-clips" aria-hidden="true"></div>
+      <svg class="tl-wave" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <i class="tl-head" aria-hidden="true"></i>
+      <input type="range" min="0" max="600" value="172" step="1" id="tl" aria-label="Playhead: drag through the stages of a project">
+    </div>
+  </section>
+
+  <section class="tools" id="tools" aria-labelledby="tools-h">
+    <h2 id="tools-h">Three programs, one timeline</h2>
+    <ul>
+      <li><h3 class="sr" translate="no">Premiere Pro</h3><div class="tool-word" aria-hidden="true"><canvas data-word="PREMIERE PRO" data-short="PREMIERE"></canvas></div><p><span translate="no">Premiere&nbsp;Pro</span> for the cut: story, pace and rhythm.</p></li>
+      <li><h3 class="sr" translate="no">After Effects</h3><div class="tool-word" aria-hidden="true"><canvas data-word="AFTER EFFECTS" data-short="EFFECTS"></canvas></div><p><span translate="no">After&nbsp;Effects</span> for the motion: titles, graphics and transitions.</p></li>
+      <li><h3 class="sr" translate="no">DaVinci Resolve</h3><div class="tool-word" aria-hidden="true"><canvas data-word="DAVINCI RESOLVE" data-short="DAVINCI"></canvas></div><p><span translate="no">DaVinci&nbsp;Resolve</span> for the colour: matching shots and setting the look.</p></li>
+    </ul>
+  </section>
+
+  <section class="grade-s" id="grade" aria-labelledby="grade-h">
+    <div class="grade-head"><h2 id="grade-h">Try the grade</h2><p>A demo on one photo. Drag the wheel, then slide across the picture to compare.</p></div>
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="look" color-interpolation-filters="sRGB"><feColorMatrix id="look-m" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0"/></filter></svg>
+    <div class="compare">
+      <img class="c-after" src="images/grade.jpg" width="1200" height="900" loading="lazy" alt="The mountain photo with your grade applied">
+      <img class="c-before" src="images/grade.jpg" width="1200" height="900" loading="lazy" alt="">
+      <span class="c-l" aria-hidden="true">Flat</span><span class="c-r" aria-hidden="true">Graded</span>
+      <i class="c-line" aria-hidden="true"></i>
+      <input type="range" id="split" min="0" max="100" value="38" aria-label="Compare flat and graded">
+    </div>
+    <div class="grade-ui">
+      <div class="cwheel" tabindex="0" role="slider" aria-label="Colour tint. Arrow keys move it." aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+      <div class="sliders">
+        <label>Exposure <input type="range" id="g-exp" min="50" max="150" value="100"></label>
+        <label>Contrast <input type="range" id="g-con" min="50" max="170" value="100"></label>
+        <label>Saturation <input type="range" id="g-sat" min="0" max="200" value="100"></label>
+        <div class="looks" role="group" aria-label="Looks"><button type="button" data-look="warm">Warm</button><button type="button" data-look="cold">Cold</button><button type="button" data-look="mono">Mono</button><button type="button" data-look="reset">Reset</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="personal" id="personal" aria-labelledby="personal-h">
+    <div class="personal-head">
+      <h2 id="personal-h">Personal <span class="out">projects</span></h2>
+      <p>Things I make for myself. Drag them around.</p>
+      <button type="button" class="btn" id="tidy">Tidy up</button>
+    </div>
+    <ul class="desk" id="desk"></ul>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-h">
+    <h2 id="about-h">Rohit</h2>
+    <div class="about-slab" aria-hidden="true"></div>
+    <img class="about-cut" src="images/rohit-cut.webp" width="600" height="1210" loading="lazy" alt="Rohit smiling in sunglasses, arms crossed">
+    <p class="lead">I shoot video and I edit it.</p>
+    <div class="about-copy">
+      <p>I film, cut in <span translate="no">Premiere&nbsp;Pro</span>, build motion in <span translate="no">After&nbsp;Effects</span> and grade in <span translate="no">DaVinci&nbsp;Resolve</span>, so a project can stay with one person from the first shot to the final export.</p>
+      <a class="btn" href="#contact">Start a project</a>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">What are<br>we making?</h2>
+    <form class="brief" aria-label="Write a message to Rohit">
+      <fieldset><legend>I need</legend><div class="chips">
+        <label><input type="radio" name="need" value="a shoot and an edit" checked><span>Shoot and edit</span></label>
+        <label><input type="radio" name="need" value="a shoot"><span>Just a shoot</span></label>
+        <label><input type="radio" name="need" value="an edit of footage I already have"><span>Just an edit</span></label></div></fieldset>
+      <fieldset><legend>It will run on</legend><div class="chips">
+        <label><input type="radio" name="where" value="wide, for a big screen or YouTube" checked><span>A wide screen</span></label>
+        <label><input type="radio" name="where" value="tall, for phones"><span>Phones</span></label>
+        <label><input type="radio" name="where" value="both wide and tall"><span>Both</span></label></div></fieldset>
+      <fieldset><legend>I need it</legend><div class="chips">
+        <label><input type="radio" name="when" value="this month" checked><span>This month</span></label>
+        <label><input type="radio" name="when" value="in the next few months"><span>In a few months</span></label>
+        <label><input type="radio" name="when" value="with no fixed date yet"><span>No date yet</span></label></div></fieldset>
+      <output class="brief-out" aria-live="polite"></output>
+      <div class="brief-go"><a class="btn" id="mail" hidden>Email this to Rohit</a><button type="button" class="btn" id="copy">Copy message</button><span id="copied" role="status"></span></div>
+    </form>
+    <dl>
+      <div><dt>Email</dt><dd data-c="email">[TO CONFIRM: email]</dd></div>
+      <div><dt>Phone</dt><dd data-c="phone">[TO CONFIRM: phone]</dd></div>
+      <div><dt>Instagram</dt><dd data-c="instagram">[TO CONFIRM: handle]</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <p>Rohit, shoots and edits video</p>
+  <nav aria-label="Legal">
+    <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="cookies.html">Cookies</a><a href="refunds.html">Refunds</a>
+  </nav>
+  <a class="to-top" href="#top">Back to top</a>
+</footer>
+
+<dialog class="player" aria-labelledby="player-t">
+  <div class="player-bar"><p id="player-t"></p><button type="button" aria-label="Close video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4L20 20M20 4L4 20" stroke="currentColor" stroke-width="2.6"/></svg></button></div>
+  <div class="player-body"></div>
+</dialog>
+
+<script src="js/videos.js"></script>
+<script src="js/cards.js"></script>
+<script src="js/roll.js"></script>
+<script src="js/main.js"></script>
+<script src="js/sections.js"></script>
+</body>
+</html>
