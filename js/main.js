@@ -26,6 +26,16 @@
     return { type: 'link', src: u.href };
   }
 
+  function autoPoster(item) {
+    if (item.poster) return item.poster;
+    if (typeof item.url === 'string' && item.url.includes('res.cloudinary.com') && item.url.includes('/video/upload/')) {
+      return item.url
+        .replace('/video/upload/', '/video/upload/so_2,w_900,q_auto,f_jpg/')
+        .replace(/\.(mp4|mov|webm|m4v)$/i, '.jpg');
+    }
+    return '';
+  }
+
   /* ---------- Lightbox Player ---------- */
   const player = $('.player');
   const playerBody = $('.player-body');
@@ -44,12 +54,13 @@
   }, { threshold: 0.35 });
 
   function openPlayer(item, media, shape) {
-    $('#player-t').textContent = item.title;
+    $('#player-t').textContent = item.client ? `${item.title} · ${item.client}` : item.title;
     player.style.setProperty('--ar', { wide: 16 / 9, classic: 5 / 4, square: 1, tall: 9 / 16 }[shape] || 16 / 9);
+    const poster = autoPoster(item);
     const el = media.type === 'file'
       ? Object.assign(document.createElement('video'), {
           src: media.src,
-          poster: item.poster || '',
+          poster,
           controls: true,
           autoplay: true,
           playsInline: true
@@ -81,39 +92,99 @@
   $('.player-bar button').addEventListener('click', () => player.close());
   player.addEventListener('click', e => { if (e.target === player) player.close(); });
 
-  /* ---------- Render Selected Work (real videos only) ---------- */
+  /* ---------- Render Selected Work with Client Filter Tabs ---------- */
   const workGrid = $('#work-grid');
+  const filterBar = $('#work-filters');
+  const workMore = $('#work-more');
+  const showAllBtn = $('#show-all-btn');
   const workItems = (V.work || []).filter(item => item && parseMedia(item.url));
 
-  workItems.forEach((item, i) => {
+  const clientOrder = ['Creet', 'Mala', 'Ground Zero', 'Atlas House', 'More Brands'];
+  const counts = { All: workItems.length, Highlights: workItems.filter(v => v.featured).length };
+  workItems.forEach(v => {
+    const key = v.client || 'More Brands';
+    counts[key] = (counts[key] || 0) + 1;
+  });
+
+  const tabs = ['Highlights', 'All', ...clientOrder.filter(c => counts[c])];
+  let activeTab = counts.Highlights ? 'Highlights' : 'All';
+
+  function buildCard(item) {
     const media = parseMedia(item.url);
     const shape = item.shape || 'wide';
+    const poster = autoPoster(item);
     const li = document.createElement('li');
-    li.className = 'work-card' + (i === 0 ? ' is-featured' : '');
+    li.className = 'work-card';
 
     const slot = document.createElement('div');
-    slot.className = 'slot' + (i === 0 ? '' : ' slot-' + shape);
+    slot.className = 'slot';
 
-    if (media.type === 'file') {
+    if (item.preview && media.type === 'file') {
       const video = Object.assign(document.createElement('video'), {
         muted: true,
         loop: true,
         playsInline: true,
-        preload: item.poster ? 'metadata' : 'auto',
-        src: item.preview || media.src
+        preload: poster ? 'metadata' : 'auto',
+        src: item.preview
       });
-      if (item.poster) video.poster = item.poster;
+      if (poster) video.poster = poster;
       video.setAttribute('aria-hidden', 'true');
       video.tabIndex = -1;
       slot.append(video);
       previews.add(video);
       seen.observe(video);
-    } else if (item.poster || media.type === 'image') {
-      slot.append(Object.assign(new Image(), {
-        src: item.poster || media.list[0],
+
+      const muteBtn = Object.assign(document.createElement('button'), {
+        type: 'button',
+        className: 'slot-mute',
+        textContent: 'Sound on'
+      });
+      muteBtn.addEventListener('click', () => {
+        const turnOn = video.muted;
+        $$('.slot video').forEach(o => { o.muted = true; });
+        $$('.slot-mute').forEach(o => { o.textContent = 'Sound on'; });
+        video.muted = !turnOn;
+        muteBtn.textContent = turnOn ? 'Sound off' : 'Sound on';
+        if (turnOn) video.play().catch(() => {});
+      });
+      slot.append(muteBtn);
+    } else if (poster || media.type === 'image') {
+      const img = Object.assign(new Image(), {
+        src: poster || media.list[0],
         alt: item.title,
         loading: 'lazy'
-      }));
+      });
+      slot.append(img);
+
+      // Lightweight hover preview for remote videos (only loads when hovered)
+      if (media.type === 'file' && !reduce.matches && matchMedia('(hover: hover)').matches) {
+        let hoverVid = null;
+        slot.addEventListener('pointerenter', () => {
+          if (player.open) return;
+          if (!hoverVid) {
+            hoverVid = Object.assign(document.createElement('video'), {
+              muted: true,
+              loop: true,
+              playsInline: true,
+              src: media.src
+            });
+            hoverVid.setAttribute('aria-hidden', 'true');
+            hoverVid.tabIndex = -1;
+            slot.insertBefore(hoverVid, slot.firstChild.nextSibling);
+          }
+          hoverVid.play().catch(() => {});
+        });
+        slot.addEventListener('pointerleave', () => {
+          if (hoverVid) hoverVid.pause();
+        });
+      }
+    }
+
+    if (item.client && (activeTab === 'Highlights' || activeTab === 'All')) {
+      const badge = document.createElement('span');
+      badge.className = 'slot-client';
+      badge.textContent = item.client;
+      slot.append(badge);
     }
 
     const trigger = media.type === 'link' ? document.createElement('a') : document.createElement('button');
@@ -131,24 +202,6 @@
     }
     slot.append(trigger);
 
-    if (media.type === 'file') {
-      const muteBtn = Object.assign(document.createElement('button'), {
-        type: 'button',
-        className: 'slot-mute',
-        textContent: 'Sound on'
-      });
-      const v = $('video', slot);
-      muteBtn.addEventListener('click', () => {
-        const turnOn = v.muted;
-        $$('.slot video').forEach(o => { o.muted = true; });
-        $$('.slot-mute').forEach(o => { o.textContent = 'Sound on'; });
-        v.muted = !turnOn;
-        muteBtn.textContent = turnOn ? 'Sound off' : 'Sound on';
-        if (turnOn) v.play().catch(() => {});
-      });
-      slot.append(muteBtn);
-    }
-
     const meta = document.createElement('div');
     meta.className = 'work-meta';
     const title = document.createElement('h3');
@@ -159,8 +212,51 @@
     meta.append(title, role);
 
     li.append(slot, meta);
-    workGrid.append(li);
+    return li;
+  }
+
+  function renderWork(tab) {
+    activeTab = tab;
+    previews.forEach(v => seen.unobserve(v));
+    previews.clear();
+
+    const filtered = tab === 'All'
+      ? workItems
+      : tab === 'Highlights'
+        ? workItems.filter(v => v.featured)
+        : workItems.filter(v => (v.client || 'More Brands') === tab);
+
+    workGrid.classList.toggle('is-dense', filtered.length > 6);
+    workGrid.replaceChildren(...filtered.map(buildCard));
+
+    $$('.filter-btn', filterBar).forEach(btn => {
+      btn.setAttribute('aria-pressed', btn.dataset.tab === tab ? 'true' : 'false');
+    });
+
+    if (tab === 'Highlights' && workItems.length > filtered.length) {
+      workMore.hidden = false;
+      showAllBtn.textContent = `View all ${workItems.length} films`;
+    } else {
+      workMore.hidden = true;
+    }
+  }
+
+  tabs.forEach(tab => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'filter-btn';
+    btn.dataset.tab = tab;
+    btn.innerHTML = `${tab} <span>${counts[tab]}</span>`;
+    btn.addEventListener('click', () => renderWork(tab));
+    filterBar.append(btn);
   });
+
+  showAllBtn.addEventListener('click', () => {
+    renderWork('All');
+    $('#work').scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });
+  });
+
+  renderWork(activeTab);
 
   /* ---------- Interactive Color Grade Demo ---------- */
   (function () {
