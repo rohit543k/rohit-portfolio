@@ -1,32 +1,19 @@
-/* ROHIT'S CONTENT: this is the only file to edit. Full steps: HOW-TO-ADD-VIDEOS.md
+/* ROHIT'S CONTENT — edit this file to add videos or contact details.
 
-   title    the name of the piece
-   url      Cloudinary or other link ending in .mp4, a YouTube or Vimeo link,
-            or a file in this project such as "videos/film.mp4".
-            Photos also work: "images/photo.jpg", or several: ["images/a.jpg", "images/b.jpg"].
-            Any other link (Instagram, a website) opens in a new tab.
-   poster   cover image, e.g. "images/film-cover.jpg". YouTube and Vimeo need one.
-   preview  optional small copy that plays silently on the page, e.g. "videos/film-preview.mp4".
-            Without it the page plays the full video, which is slow if the file is big.
-   shape    'wide' (16:9), 'classic' (5:4), 'square' or 'tall'. For work and personal only.
-   note     one short line (optional). For shoots and personal only.
+   work items:
+     title    name of the project
+     role     optional role label (defaults to "Shoot · Edit · Color Grade")
+     url      direct .mp4 link (e.g. Cloudinary), YouTube/Vimeo link, or local "videos/file.mp4"
+     poster   cover image, e.g. "images/film-cover.jpg"
+     preview  optional lightweight muted preview .mp4 shown inline
+     shape    'wide' (16:9), 'classic' (5:4), 'square' or 'tall'
 
-   While url is empty the slot shows a placeholder. Keep the quotes and the comma after each line. */
+   Items with an empty url are skipped automatically so no empty placeholders appear. */
 window.ROHIT_VIDEOS = {
-  reel: { title: 'Showreel', url: '', poster: '' },
-
-  // Things Rohit filmed
-  shoots: [
-    { title: 'Shoot title', note: '', url: '', poster: '' },
-    { title: 'Shoot title', note: '', url: '', poster: '' },
-    { title: 'Shoot title', note: '', url: '', poster: '' },
-    { title: 'Shoot title', note: '', url: '', poster: '' }
-  ],
-
-  // Things Rohit edited
   work: [
     {
       title: 'The Mala Experience',
+      role: 'Shoot · Edit · Color Grade',
       url: 'https://res.cloudinary.com/pahadichayakar/video/upload/v1798704136/mala-7-sept_zldifw.mp4',
       poster: 'images/mala-cover.jpg',
       preview: 'videos/mala-preview.mp4',
@@ -34,6 +21,7 @@ window.ROHIT_VIDEOS = {
     },
     {
       title: 'The Unbothered, Creet Coffee Bar',
+      role: 'Shoot · Edit · Color Grade',
       url: 'https://res.cloudinary.com/pahadichayakar/video/upload/v1798703415/creet-14-nov-harsh_2_u8pukc.mp4',
       poster: 'images/unbothered-cover.jpg',
       preview: 'videos/unbothered-preview.mp4',
@@ -41,34 +29,19 @@ window.ROHIT_VIDEOS = {
     },
     {
       title: 'Creet Coffee Bar',
+      role: 'Shoot · Edit · Color Grade',
       url: 'https://res.cloudinary.com/pahadichayakar/video/upload/v1798703540/creet-28-sept-1_exw9ro.mp4',
       poster: 'images/creet-cover.jpg',
       preview: 'videos/creet-preview.mp4',
       shape: 'wide'
-    },
-    { title: 'Project title', url: '', poster: '' }
+    }
   ],
 
-  // Vertical videos
-  shorts: [
-    { title: 'Short title', url: '', poster: '' },
-    { title: 'Short title', url: '', poster: '' },
-    { title: 'Short title', url: '', poster: '' },
-    { title: 'Short title', url: '', poster: '' },
-    { title: 'Short title', url: '', poster: '' },
-    { title: 'Short title', url: '', poster: '' },
-    { title: 'Short title', url: '', poster: '' }
-  ],
-
-  // Rohit's own projects: films, photos, experiments, links. shape: 'wide', 'tall' or 'square'
-  personal: [
-    { title: 'Personal project', note: '', shape: 'wide', url: '', poster: '' },
-    { title: 'Personal project', note: '', shape: 'tall', url: '', poster: '' },
-    { title: 'Personal project', note: '', shape: 'square', url: '', poster: '' },
-    { title: 'Personal project', note: '', shape: 'wide', url: '', poster: '' },
-    { title: 'Personal project', note: '', shape: 'tall', url: '', poster: '' }
-  ],
-
-  // Shown in Contact once filled in. instagram: the handle without the @
-  contact: { email: '', phone: '', instagram: '' }
+  // Fill these in to show clickable contact buttons & the Email button.
+  // instagram: handle without the @
+  contact: {
+    email: '',
+    phone: '',
+    instagram: ''
+  }
 };
